@@ -1,11 +1,13 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-static: var(--background-static);
   --color-foreground: var(--foreground);
+  --color-foreground-static: var(--foreground-static);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -32,7 +34,9 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-primary-foreground-static: var(--primary-foreground-static);
   --color-primary: var(--primary);
+  --color-primary-static: var(--primary-static);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -46,13 +50,17 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
+  --background-static: oklch(0.145 0 0);
   --foreground: oklch(0.145 0 0);
+  --foreground-static: oklch(0.985 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
+  --primary-static: oklch(0.922 0 0);
   --primary-foreground: oklch(0.985 0 0);
+  --primary-foreground-static: oklch(0.205 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -80,13 +88,17 @@
 
 .dark {
   --background: oklch(0.145 0 0);
+  --background-static: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
+  --foreground-static: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
   --primary: oklch(0.922 0 0);
+  --primary-static: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
+  --primary-foreground-static: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.269 0 0);
@@ -118,5 +130,11 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply container max-w-6xl mx-auto px-4;
   }
 }
