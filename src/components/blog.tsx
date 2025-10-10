@@ -79,27 +79,31 @@ export const Blog = ({
     <section className='pb-16'>
       <div className='container mx-auto flex flex-col items-center gap-16 lg:px-16'>
         <div className='text-center'>
-          <Badge variant='secondary' className='mb-6'>
-            {tagline}
-          </Badge>
+          {tagline && (
+            <Badge variant='secondary' className='mb-6'>
+              {tagline}
+            </Badge>
+          )}
           <h2 className='mb-3 text-pretty text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl'>
             {heading}
           </h2>
           <p className='text-muted-foreground mb-8 md:text-base lg:max-w-2xl lg:text-lg'>
             {description}
           </p>
-          <Button variant='link' className='w-full sm:w-auto' asChild>
-            <a href={buttonUrl} target='_blank'>
-              {buttonText}
-              <ArrowRight className='ml-2 size-4' />
-            </a>
-          </Button>
+          {buttonText && (
+            <Button variant='link' className='w-full sm:w-auto' asChild>
+              <a href={buttonUrl} target='_blank'>
+                {buttonText}
+                <ArrowRight className='ml-2 size-4' />
+              </a>
+            </Button>
+          )}
         </div>
         <div className='grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8'>
           {posts.map(post => (
             <Card
               key={post.id}
-              className='grid grid-rows-[auto_auto_1fr_auto] pt-0'
+              className='grid grid-rows-[auto_auto_1fr_auto] overflow-hidden pt-0'
             >
               <div className='aspect-16/9 w-full'>
                 <a
