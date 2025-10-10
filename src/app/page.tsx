@@ -1,6 +1,7 @@
 import { GodRays } from '@paper-design/shaders-react';
 
 import { HeroSection } from '@/components/hero-section';
+import { Blog } from '@/components/blog';
 
 function HomePage() {
   return (
@@ -30,6 +31,8 @@ function HomePage() {
 
         <HeroSection />
       </div>
+
+      <Blog />
     </div>
   );
 }
