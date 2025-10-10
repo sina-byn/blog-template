@@ -2,6 +2,8 @@
 
 import { Book, Menu, Sunset, Trees, Zap } from 'lucide-react';
 
+import { ThemeSwitch } from '@/components/theme-switch';
+
 import {
   Accordion,
   AccordionContent,
@@ -162,14 +164,15 @@ export const Navbar = ({
               </NavigationMenu>
             </div>
           </div>
-          <div className='flex gap-2'>
+          <ThemeSwitch />
+          {/* <div className='flex gap-2'>
             <Button asChild variant='outline' size='sm'>
               <a href={auth.login.url}>{auth.login.title}</a>
             </Button>
             <Button asChild size='sm'>
               <a href={auth.signup.url}>{auth.signup.title}</a>
             </Button>
-          </div>
+          </div> */}
         </nav>
 
         {/* Mobile Menu */}
@@ -209,15 +212,15 @@ export const Navbar = ({
                   >
                     {menu.map(item => renderMobileMenuItem(item))}
                   </Accordion>
-
-                  <div className='flex flex-col gap-3'>
+                  <ThemeSwitch />
+                  {/* <div className='flex flex-col gap-3'>
                     <Button asChild variant='outline'>
                       <a href={auth.login.url}>{auth.login.title}</a>
                     </Button>
                     <Button asChild>
                       <a href={auth.signup.url}>{auth.signup.title}</a>
                     </Button>
-                  </div>
+                  </div> */}
                 </div>
               </SheetContent>
             </Sheet>
