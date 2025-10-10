@@ -28,7 +28,7 @@ type BlogPostData = {
 export const BlogPost = ({ post = defaultPost }: { post?: BlogPostData }) => {
   const { title, authorName, image, pubDate, description, authorImage } = post;
   return (
-    <section className='py-32'>
+    <section className='pt-32 pb-16'>
       <div className='container'>
         <div className='mx-auto flex max-w-5xl flex-col items-center gap-4 text-center'>
           <h1 className='max-w-3xl text-pretty text-5xl font-semibold md:text-6xl'>
