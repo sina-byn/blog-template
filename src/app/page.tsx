@@ -6,7 +6,7 @@ import { GodRays } from '@paper-design/shaders-react';
 import { HeroSection } from '@/components/hero-section';
 import { Blog } from '@/components/blog';
 
-export async function HomePage() {
+export default async function HomePage() {
   const _headers = await headers();
   const { isBot } = userAgent({ headers: _headers });
 
