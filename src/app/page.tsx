@@ -5,12 +5,14 @@ import { GodRays } from '@paper-design/shaders-react';
 
 import { Blog } from '@/components/blog';
 import { HeroSection } from '@/components/hero-section';
+import { generateBlogPostsDB } from '@/lib/mdx';
 
 export const dynamic = 'force-static';
 
 export default async function HomePage() {
-  const _headers = await headers();
-  const { isBot } = userAgent({ headers: _headers });
+  const { isBot } = userAgent({ headers: await headers() });
+
+  const latestPosts = generateBlogPostsDB(6);
 
   return (
     <div>
@@ -42,7 +44,7 @@ export default async function HomePage() {
         <HeroSection />
       </div>
 
-      <Blog />
+      <Blog posts={latestPosts} />
     </div>
   );
 }

@@ -29,7 +29,7 @@ type Heading = {
   children: { value?: string }[];
 };
 
-type Frontmatter = z.infer<typeof FrontmatterSchema>;
+export type Frontmatter = z.infer<typeof FrontmatterSchema>;
 
 export type TableOfContents = {
   level: Heading['depth'];
@@ -130,7 +130,7 @@ export const generateBlogPostsDB = (maxResults?: number) => {
     .map(post => {
       const pathname = post.slug.join('/');
       const { frontmatter } = MDXMap.get(pathname);
-      return frontmatter;
+      return { ...frontmatter, pathname };
     })
     .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
     .slice(0, maxResults != null ? maxResults : staticPosts.length);
