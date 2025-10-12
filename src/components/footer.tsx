@@ -73,7 +73,7 @@ export const Footer = ({
       ],
     },
   ],
-  copyright = '© 2024 Shadcnblocks.com. All rights reserved.',
+  copyright = `© ${new Date().getFullYear()} Shadcnblocks.com. All rights reserved.`,
   bottomLinks = [
     { text: 'Terms and Conditions', url: '#' },
     { text: 'Privacy Policy', url: '#' },
