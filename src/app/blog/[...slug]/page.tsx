@@ -15,8 +15,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   const { slug } = await params;
   const pathname = slug.join('/');
   const { metadata = {} } = await import(`@/content/${pathname}.mdx`);
-  const { title = '', description = '' } =
-    MDXMap.get(pathname).frontmatter ?? {};
+  const { title = '', description = '' } = MDXMap.get(pathname).frontmatter;
 
   return { title, description, ...metadata };
 }
