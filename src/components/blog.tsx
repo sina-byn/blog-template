@@ -50,10 +50,10 @@ export const Blog = ({
           </p>
           {buttonText && (
             <Button variant='link' className='w-full sm:w-auto' asChild>
-              <a href={buttonUrl} target='_blank'>
+              <Link href={buttonUrl} target='_blank'>
                 {buttonText}
-                <ArrowRight className='ml-2 size-4' />
-              </a>
+                <ArrowRight className='ltr:ml-2 rtl:mr-2 size-4 rtl:-scale-x-100' />
+              </Link>
             </Button>
           )}
         </div>
@@ -94,7 +94,7 @@ export const Blog = ({
                     className='text-foreground flex items-center hover:underline'
                   >
                     Read more
-                    <ArrowRight className='ml-2 size-4' />
+                    <ArrowRight className='ltr:ml-2 rtl:mr-2 size-4 rtl:-scale-x-100' />
                   </Link>
                 </CardFooter>
               </Card>

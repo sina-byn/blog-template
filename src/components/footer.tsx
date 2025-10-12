@@ -1,5 +1,6 @@
 import { Logo, LogoImage, LogoText } from '@/components/logo';
 import { Separator } from './ui/separator';
+import Link from 'next/link';
 
 type MenuItem = {
   title: string;
@@ -108,7 +109,7 @@ export const Footer = ({
                       key={linkIdx}
                       className='hover:text-primary font-medium'
                     >
-                      <a href={link.url}>{link.text}</a>
+                      <Link href={link.url}>{link.text}</Link>
                     </li>
                   ))}
                 </ul>
@@ -121,7 +122,7 @@ export const Footer = ({
             <ul className='flex gap-4'>
               {bottomLinks.map((link, linkIdx) => (
                 <li key={linkIdx} className='hover:text-primary underline'>
-                  <a href={link.url}>{link.text}</a>
+                  <Link href={link.url}>{link.text}</Link>
                 </li>
               ))}
             </ul>

@@ -57,9 +57,9 @@ export const BlogPost = ({ post = defaultPost, children }: BlogPostProps) => {
               <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
             </Avatar>
             <span>
-              <a href='#' className='font-semibold'>
+              <span className='font-semibold'>
                 {authorName}
-              </a>
+              </span>
               <span className='ml-1'>on {format(pubDate, 'MMMM d, yyyy')}</span>
             </span>
           </div>

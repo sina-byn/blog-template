@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { Book, Menu, Sunset, Trees, Zap } from 'lucide-react';
 
 import { ThemeSwitch } from '@/components/theme-switch';
@@ -146,7 +148,7 @@ export const Navbar = ({
         <nav className='hidden justify-between lg:flex'>
           <div className='flex items-center gap-6'>
             {/* Logo */}
-            <a href={logo.url} className='flex items-center gap-2'>
+            <Link href={logo.url} className='flex items-center gap-2'>
               <img
                 src={logo.src}
                 className='max-h-8 dark:invert'
@@ -155,7 +157,7 @@ export const Navbar = ({
               <span className='text-lg font-semibold tracking-tighter'>
                 {logo.title}
               </span>
-            </a>
+            </Link>
             <div className='flex items-center'>
               <NavigationMenu>
                 <NavigationMenuList>
@@ -179,13 +181,13 @@ export const Navbar = ({
         <div className='block lg:hidden'>
           <div className='flex items-center justify-between'>
             {/* Logo */}
-            <a href={logo.url} className='flex items-center gap-2'>
+            <Link href={logo.url} className='flex items-center gap-2'>
               <img
                 src={logo.src}
                 className='max-h-8 dark:invert'
                 alt={logo.alt}
               />
-            </a>
+            </Link>
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant='outline' size='icon'>
@@ -195,13 +197,13 @@ export const Navbar = ({
               <SheetContent className='overflow-y-auto'>
                 <SheetHeader>
                   <SheetTitle>
-                    <a href={logo.url} className='flex items-center gap-2'>
+                    <Link href={logo.url} className='flex items-center gap-2'>
                       <img
                         src={logo.src}
                         className='max-h-8 dark:invert'
                         alt={logo.alt}
                       />
-                    </a>
+                    </Link>
                   </SheetTitle>
                 </SheetHeader>
                 <div className='flex flex-col gap-6 p-4'>
@@ -235,8 +237,8 @@ const renderMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
-        <NavigationMenuContent className='bg-popover text-popover-foreground'>
+        <NavigationMenuTrigger className='rtl:flex-row-reverse rtl:*:mr-2 rtl:*:ml-0 rtl:pl-3'>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuContent className='bg-popover text-popover-foreground rtl:[direction:rtl]'>
           {item.items.map(subItem => (
             <NavigationMenuLink asChild key={subItem.title} className='w-80'>
               <SubMenuLink item={subItem} />
@@ -276,15 +278,15 @@ const renderMobileMenuItem = (item: MenuItem) => {
   }
 
   return (
-    <a key={item.title} href={item.url} className='text-md font-semibold'>
+    <Link key={item.title} href={item.url} className='text-md font-semibold'>
       {item.title}
-    </a>
+    </Link>
   );
 };
 
 const SubMenuLink = ({ item }: { item: MenuItem }) => {
   return (
-    <a
+    <Link
       className='hover:bg-muted hover:text-accent-foreground flex min-w-80 select-none flex-row gap-4 rounded-md p-3 leading-none no-underline outline-none transition-colors'
       href={item.url}
     >
@@ -297,6 +299,6 @@ const SubMenuLink = ({ item }: { item: MenuItem }) => {
           </p>
         )}
       </div>
-    </a>
+    </Link>
   );
 };

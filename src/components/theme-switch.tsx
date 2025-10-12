@@ -45,7 +45,7 @@ export function ThemeSwitch() {
   };
 
   return (
-    <div className='inline-flex items-center gap-1 relative w-fit'>
+    <div dir='ltr' className='inline-flex items-center gap-1 relative w-fit'>
       <Switch
         className='cursor-pointer'
         checked={isDark}

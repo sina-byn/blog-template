@@ -1,6 +1,7 @@
 import { Wifi, Zap } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 type HeroSectionProps = Partial<{
   icon: React.ReactNode;
@@ -54,13 +55,19 @@ export const HeroSection = ({
               {description}
             </p>
             <div className='flex flex-col items-center justify-center gap-3 pb-12 pt-3'>
-              <Button size='lg' asChild className='bg-primary-static text-primary-foreground-static hover:bg-primary-static/90'>
-                <a href={button.url}>
+              <Button
+                size='lg'
+                asChild
+                className='bg-primary-static text-primary-foreground-static hover:bg-primary-static/90'
+              >
+                <Link href={button.url} className='rtl:[&_svg]:mr-2 rtl:[&_svg]:ml-0'>
                   {button.text} {button.icon}
-                </a>
+                </Link>
               </Button>
               {trustText && (
-                <div className='text-muted-foreground-static text-xs'>{trustText}</div>
+                <div className='text-muted-foreground-static text-xs'>
+                  {trustText}
+                </div>
               )}
             </div>
           </div>
