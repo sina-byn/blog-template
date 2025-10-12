@@ -3,8 +3,10 @@ import { userAgent } from 'next/server';
 
 import { GodRays } from '@paper-design/shaders-react';
 
-import { HeroSection } from '@/components/hero-section';
 import { Blog } from '@/components/blog';
+import { HeroSection } from '@/components/hero-section';
+
+export const dynamic = 'force-static';
 
 export default async function HomePage() {
   const _headers = await headers();
