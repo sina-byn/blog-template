@@ -64,7 +64,7 @@ const FrontmatterSchema = z.object({
           : 'invalid banner url',
     }
   ),
-  bannerAlt: z.string().min(1, 'bannerAlt is required'),
+  bannerAlt: z.string().optional(),
 });
 
 export const MDXMap = new DefaultMap<string, MDXContent>((pathname: string) => {

@@ -73,7 +73,7 @@ export const Blog = ({
                   >
                     <img
                       src={post.banner}
-                      alt={post.bannerAlt}
+                      alt={post.bannerAlt ?? post.title}
                       className='h-full w-full object-cover object-center'
                     />
                   </Link>

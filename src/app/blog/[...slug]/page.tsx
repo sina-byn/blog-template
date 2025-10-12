@@ -33,7 +33,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     description: frontmatter.description,
     pubDate: frontmatter.publishedAt,
     image: frontmatter.banner,
-    imageAlt: frontmatter.bannerAlt,
+    imageAlt: frontmatter.bannerAlt ?? frontmatter.title,
   };
 
   return (
