@@ -24,7 +24,7 @@ export const HeroSection = ({
   button = {
     text: 'Discover Features',
     icon: <Zap className='ml-2 size-4' />,
-    url: 'https://www.shadcnblocks.com',
+    url: '/blog',
   },
   trustText = 'Trusted by 25.000+ Businesses Worldwide',
   imageSrc = 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg',
@@ -60,7 +60,7 @@ export const HeroSection = ({
                 asChild
                 className='bg-primary-static text-primary-foreground-static hover:bg-primary-static/90'
               >
-                <Link href={button.url} className='rtl:[&_svg]:mr-2 rtl:[&_svg]:ml-0'>
+                <Link dir='ltr' href={button.url}>
                   {button.text} {button.icon}
                 </Link>
               </Button>

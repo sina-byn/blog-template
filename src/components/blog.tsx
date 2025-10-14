@@ -30,7 +30,7 @@ export const Blog = ({
   heading = 'Blog Posts',
   description = 'Discover the latest trends, tips, and best practices in modern web development. From UI components to design systems, stay updated with our expert insights.',
   buttonText = 'View all articles',
-  buttonUrl = 'https://shadcnblocks.com',
+  buttonUrl = '/blog',
   posts = [],
 }: BlogProps) => {
   return (
