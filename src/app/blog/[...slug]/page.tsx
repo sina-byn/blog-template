@@ -1,8 +1,4 @@
-import {
-  generateBlogPostsDB,
-  generateStaticBlogPosts,
-  MDXMap,
-} from '@/lib/mdx';
+import { MDXMap, generateStaticBlogPosts } from '@/lib/mdx';
 
 import { BlogPost, BlogPostData } from '@/components/blog-post';
 import { TableOfContents } from '@/components/table-of-contents';
@@ -47,7 +43,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 }
 
 export function generateStaticParams() {
-  generateBlogPostsDB();
   return generateStaticBlogPosts();
 }
 
