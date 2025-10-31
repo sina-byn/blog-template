@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
 import { ThemeProvider } from 'next-themes';
@@ -7,14 +7,9 @@ import { ThemeProvider } from 'next-themes';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+const vazirmatn = localFont({
+  src: './vazirmatn[wght].woff2',
+  variable: '--font-vazrimatn',
 });
 
 export const metadata: Metadata = {
@@ -29,9 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html dir='rtl' lang='fa-IR' suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className={`${vazirmatn.className} antialiased`}>
         <ThemeProvider defaultTheme='system' attribute='class' enableSystem>
           <Navbar />
           {children}
