@@ -74,11 +74,18 @@ export const HeroSection = ({
               )}
             </div>
           </div>
-          <img
-            src={imageSrc}
-            alt={imageAlt}
-            className='mx-auto h-full max-h-[524px] w-full max-w-5xl rounded-2xl object-cover'
-          />
+          <figure className='stack place-items-center'>
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className='mx-auto h-[calc(100%_-_5px)] max-h-[524px] w-full max-w-5xl object-cover blur-[3px]'
+            />
+            <img
+              src={imageSrc}
+              alt={imageAlt}
+              className='mx-auto h-full max-h-[524px] w-full max-w-5xl object-contain z-10'
+            />
+          </figure>
         </div>
       </div>
     </section>

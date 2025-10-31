@@ -2,9 +2,9 @@
 
 import Link from 'next/link';
 
-import { Book, Menu, Sparkles, Sunset, Trees, Zap } from 'lucide-react';
+import { Menu, Sparkles } from 'lucide-react';
 
-import { ThemeSwitch } from '@/components/theme-switch';
+// import { ThemeSwitch } from '@/components/theme-switch';
 
 import {
   Accordion,
@@ -104,7 +104,7 @@ NavbarProps) => {
               </NavigationMenu>
             </div>
           </div>
-          <ThemeSwitch />
+          {/* <ThemeSwitch /> */}
           {/* <div className='flex gap-2'>
             <Button asChild variant='outline' size='sm'>
               <a href={auth.login.url}>{auth.login.title}</a>
@@ -152,7 +152,7 @@ NavbarProps) => {
                   >
                     {menu.map(item => renderMobileMenuItem(item))}
                   </Accordion>
-                  <ThemeSwitch />
+                  {/* <ThemeSwitch /> */}
                   {/* <div className='flex flex-col gap-3'>
                     <Button asChild variant='outline'>
                       <a href={auth.login.url}>{auth.login.title}</a>
