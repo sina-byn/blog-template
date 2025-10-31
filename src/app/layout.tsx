@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html dir='rtl' lang='fa-IR' suppressHydrationWarning>
       <body className={`${vazirmatn.className} antialiased`}>
-        <ThemeProvider defaultTheme='system' attribute='class' enableSystem>
+        <ThemeProvider defaultTheme='dark' attribute='class' enableSystem>
           <Navbar />
           {children}
           <Footer />
