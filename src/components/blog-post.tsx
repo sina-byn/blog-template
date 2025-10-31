@@ -1,5 +1,7 @@
 import { format } from 'date-fns';
 
+import { AIContentLabel } from './ai-content-label';
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const defaultPost: BlogPostData = {
@@ -57,9 +59,7 @@ export const BlogPost = ({ post = defaultPost, children }: BlogPostProps) => {
               <AvatarFallback>{authorName.charAt(0)}</AvatarFallback>
             </Avatar>
             <span>
-              <span className='font-semibold'>
-                {authorName}
-              </span>
+              <span className='font-semibold'>{authorName}</span>
               <span className='ml-1'>on {format(pubDate, 'MMMM d, yyyy')}</span>
             </span>
           </div>
@@ -73,6 +73,7 @@ export const BlogPost = ({ post = defaultPost, children }: BlogPostProps) => {
       <div className='container'>
         <div className='prose dark:prose-invert mx-auto max-w-3xl'>
           {children}
+          <AIContentLabel />
         </div>
       </div>
     </section>
