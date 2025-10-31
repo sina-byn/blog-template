@@ -1,6 +1,7 @@
 import { Logo, LogoImage, LogoText } from '@/components/logo';
 import { Separator } from './ui/separator';
 import Link from 'next/link';
+import { Sparkles } from 'lucide-react';
 
 type MenuItem = {
   title: string;
@@ -29,56 +30,19 @@ type FooterProps = {
 export const Footer = ({
   logo = {
     src: 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/block-1.svg',
-    alt: 'blocks for shadcn/ui',
-    title: 'Shadcnblocks.com',
-    url: 'https://www.shadcnblocks.com',
+    alt: 'AI Orbit logo',
+    title: 'AI Orbit',
+    url: '/',
   },
-  tagline = 'Components made easy.',
+  tagline = 'بر مدار هوش مصنوعی',
   menuItems = [
     {
-      title: 'Product',
-      links: [
-        { text: 'Overview', url: '#' },
-        { text: 'Pricing', url: '#' },
-        { text: 'Marketplace', url: '#' },
-        { text: 'Features', url: '#' },
-        { text: 'Integrations', url: '#' },
-        { text: 'Pricing', url: '#' },
-      ],
-    },
-    {
-      title: 'Company',
-      links: [
-        { text: 'About', url: '#' },
-        { text: 'Team', url: '#' },
-        { text: 'Blog', url: '#' },
-        { text: 'Careers', url: '#' },
-        { text: 'Contact', url: '#' },
-        { text: 'Privacy', url: '#' },
-      ],
-    },
-    {
-      title: 'Resources',
-      links: [
-        { text: 'Help', url: '#' },
-        { text: 'Sales', url: '#' },
-        { text: 'Advertise', url: '#' },
-      ],
-    },
-    {
-      title: 'Social',
-      links: [
-        { text: 'Twitter', url: '#' },
-        { text: 'Instagram', url: '#' },
-        { text: 'LinkedIn', url: '#' },
-      ],
+      title: 'بلاگ',
+      links: [{ text: 'مقالات', url: '/blog' }],
     },
   ],
-  copyright = `© ${new Date().getFullYear()} Shadcnblocks.com. All rights reserved.`,
-  bottomLinks = [
-    { text: 'Terms and Conditions', url: '#' },
-    { text: 'Privacy Policy', url: '#' },
-  ],
+  copyright = `© ${new Date().getFullYear()} تمامی حقوق این وبسایت محفوظ می باشند.`,
+  bottomLinks = [],
 }: FooterProps) => {
   return (
     <section className='pt-32 pb-8'>
@@ -88,17 +52,12 @@ export const Footer = ({
           <div className='container grid grid-cols-2 gap-8 lg:grid-cols-6'>
             <div className='col-span-2 mb-8 lg:mb-0'>
               <div className='flex items-center gap-2 lg:justify-start'>
-                <Logo url='https://shadcnblocks.com'>
-                  <LogoImage
-                    src={logo.src}
-                    alt={logo.alt}
-                    title={logo.title}
-                    className='h-10'
-                  />
-                  <LogoText className='text-xl'>{logo.title}</LogoText>
+                <Logo url={logo.url} className='text-brand'>
+                  <Sparkles className='size-5 shrink-0 -mt-1' />
+                  <LogoText className='text-lg'>{logo.title}</LogoText>
                 </Logo>
               </div>
-              <p className='mt-4 font-bold'>{tagline}</p>
+              <p className='font-bold'>{tagline}</p>
             </div>
             {menuItems.map((section, sectionIdx) => (
               <div key={sectionIdx}>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { Book, Menu, Sunset, Trees, Zap } from 'lucide-react';
+import { Book, Menu, Sparkles, Sunset, Trees, Zap } from 'lucide-react';
 
 import { ThemeSwitch } from '@/components/theme-switch';
 
@@ -59,88 +59,20 @@ type NavbarProps = {
 
 export const Navbar = ({
   logo = {
-    url: 'https://www.shadcnblocks.com',
-    src: 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/logos/shadcnblockscom-icon.svg',
-    alt: 'logo',
-    title: 'Shadcnblocks.com',
+    url: '/',
+    src: '',
+    alt: '',
+    title: 'AI Orbit',
   },
   menu = [
-    { title: 'Home', url: '#' },
-    {
-      title: 'Products',
-      url: '#',
-      items: [
-        {
-          title: 'Blog',
-          description: 'The latest industry news, updates, and info',
-          icon: <Book className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Company',
-          description: 'Our mission is to innovate and empower the world',
-          icon: <Trees className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Careers',
-          description: 'Browse job listing and discover our workspace',
-          icon: <Sunset className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Support',
-          description:
-            'Get in touch with our support team or visit our community forums',
-          icon: <Zap className='size-5 shrink-0' />,
-          url: '#',
-        },
-      ],
-    },
-    {
-      title: 'Resources',
-      url: '#',
-      items: [
-        {
-          title: 'Help Center',
-          description: 'Get all the answers you need right here',
-          icon: <Zap className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Contact Us',
-          description: 'We are here to help you with any questions you have',
-          icon: <Sunset className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Status',
-          description: 'Check the current status of our services and APIs',
-          icon: <Trees className='size-5 shrink-0' />,
-          url: '#',
-        },
-        {
-          title: 'Terms of Service',
-          description: 'Our terms and conditions for using our services',
-          icon: <Book className='size-5 shrink-0' />,
-          url: '#',
-        },
-      ],
-    },
-    {
-      title: 'Pricing',
-      url: '#',
-    },
-    {
-      title: 'Blog',
-      url: '#',
-    },
+    { title: 'صفحه اصلی', url: '/' },
+    { title: 'بلاگ', url: '/blog' },
   ],
-  auth = {
-    login: { title: 'Login', url: '#' },
-    signup: { title: 'Sign up', url: '#' },
-  },
-}: NavbarProps) => {
+}: // auth = {
+//   login: { title: 'Login', url: '#' },
+//   signup: { title: 'Sign up', url: '#' },
+// },
+NavbarProps) => {
   return (
     <section className='py-4'>
       <div className='container'>
@@ -148,7 +80,13 @@ export const Navbar = ({
         <nav className='hidden justify-between lg:flex'>
           <div className='flex items-center gap-6'>
             {/* Logo */}
-            <Link href={logo.url} className='flex items-center gap-2'>
+            <Link href={logo.url} className='flex items-center gap-2 text-brand'>
+              <Sparkles className='size-6' />
+              <span className='text-lg font-bold tracking-tighter'>
+                {logo.title}
+              </span>
+            </Link>
+            {/* <Link href={logo.url} className='flex items-center gap-2'>
               <img
                 src={logo.src}
                 className='max-h-8 dark:invert'
@@ -157,10 +95,10 @@ export const Navbar = ({
               <span className='text-lg font-semibold tracking-tighter'>
                 {logo.title}
               </span>
-            </Link>
+            </Link> */}
             <div className='flex items-center'>
               <NavigationMenu>
-                <NavigationMenuList>
+                <NavigationMenuList className='rtl:flex-row-reverse'>
                   {menu.map(item => renderMenuItem(item))}
                 </NavigationMenuList>
               </NavigationMenu>
@@ -237,7 +175,9 @@ const renderMenuItem = (item: MenuItem) => {
   if (item.items) {
     return (
       <NavigationMenuItem key={item.title}>
-        <NavigationMenuTrigger className='rtl:flex-row-reverse rtl:*:mr-2 rtl:*:ml-0 rtl:pl-3'>{item.title}</NavigationMenuTrigger>
+        <NavigationMenuTrigger className='rtl:flex-row-reverse rtl:*:mr-2 rtl:*:ml-0 rtl:pl-3'>
+          {item.title}
+        </NavigationMenuTrigger>
         <NavigationMenuContent className='bg-popover text-popover-foreground rtl:[direction:rtl]'>
           {item.items.map(subItem => (
             <NavigationMenuLink asChild key={subItem.title} className='w-80'>

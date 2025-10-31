@@ -1,7 +1,8 @@
-import { Wifi, Zap } from 'lucide-react';
+import Link from 'next/link';
+
+import { Zap, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 
 type HeroSectionProps = Partial<{
   icon: React.ReactNode;
@@ -18,17 +19,17 @@ type HeroSectionProps = Partial<{
 }>;
 
 export const HeroSection = ({
-  icon = <Wifi className='size-6' />,
-  heading = 'Blocks built with Shadcn & Tailwind',
-  description = 'Finely crafted components built with React, Tailwind and Shadcn UI. Developers can copy and paste these blocks directly into their project.',
+  icon = <Sparkles className='size-6' />,
+  heading = 'هوش مصنوعی، مدار آینده را شکل می‌دهد',
+  description = 'در AI Orbit جدیدترین تحلیل‌ها، آموزش‌ها و ابزارهای هوش مصنوعی را دنبال کنید. ما به شما کمک می‌کنیم فناوری را بهتر بفهمید، سریع‌تر یاد بگیرید و آینده‌ را هوشمندانه‌تر بسازید.',
   button = {
-    text: 'Discover Features',
+    text: 'شروع سفر در مدار هوش مصنوعی',
     icon: <Zap className='ml-2 size-4' />,
     url: '/blog',
   },
-  trustText = 'Trusted by 25.000+ Businesses Worldwide',
-  imageSrc = 'https://deifkwefumgah.cloudfront.net/shadcnblocks/block/placeholder-1.svg',
-  imageAlt = 'placeholder',
+  trustText,
+  imageSrc = '/banner.png',
+  imageAlt = 'banner',
 }: HeroSectionProps) => {
   return (
     <section className='overflow-hidden py-32'>
@@ -48,12 +49,14 @@ export const HeroSection = ({
             <span className='mx-auto flex size-16 items-center justify-center rounded-full border md:size-20'>
               {icon}
             </span>
-            <h2 className='mx-auto max-w-5xl text-balance text-center text-3xl font-medium md:text-6xl'>
-              {heading}
-            </h2>
-            <p className='text-muted-foreground-static mx-auto max-w-3xl text-center md:text-lg'>
-              {description}
-            </p>
+            <hgroup className='space-y-8 mt-6'>
+              <h2 className='mx-auto max-w-5xl text-balance text-center text-3xl font-medium md:text-6xl'>
+                {heading}
+              </h2>
+              <p className='text-muted-foreground-static mx-auto max-w-3xl text-center md:text-lg leading-9'>
+                {description}
+              </p>
+            </hgroup>
             <div className='flex flex-col items-center justify-center gap-3 pb-12 pt-3'>
               <Button
                 size='lg'

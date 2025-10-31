@@ -26,10 +26,10 @@ type BlogProps = Partial<{
 }>;
 
 export const Blog = ({
-  tagline = 'Latest Updates',
-  heading = 'Blog Posts',
-  description = 'Discover the latest trends, tips, and best practices in modern web development. From UI components to design systems, stay updated with our expert insights.',
-  buttonText = 'View all articles',
+  tagline = 'آخرین',
+  heading = 'مقالات',
+  description = 'آخرین نوشته‌های AI Orbit برای عاشقان هوش مصنوعی و نوآوری. بیاموزید، کشف کنید و آماده آینده شوید.',
+  buttonText = 'همه مقالات',
   buttonUrl = '/blog',
   posts = [],
 }: BlogProps) => {
@@ -42,12 +42,14 @@ export const Blog = ({
               {tagline}
             </Badge>
           )}
-          <h2 className='mb-3 text-pretty text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl'>
-            {heading}
-          </h2>
-          <p className='text-muted-foreground mb-8 md:text-base lg:max-w-2xl lg:text-lg'>
-            {description}
-          </p>
+          <hgroup>
+            <h2 className='mb-3 text-pretty text-3xl font-semibold md:mb-4 md:text-4xl lg:mb-6 lg:max-w-3xl lg:text-5xl'>
+              {heading}
+            </h2>
+            <p className='text-muted-foreground mb-8 md:text-base lg:max-w-2xl lg:text-lg leading-9'>
+              {description}
+            </p>
+          </hgroup>
           {buttonText && (
             <Button variant='link' className='w-full sm:w-auto' asChild>
               <Link href={buttonUrl} target='_blank'>
